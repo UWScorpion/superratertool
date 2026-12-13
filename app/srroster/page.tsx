@@ -140,6 +140,10 @@ const Srroster = () => {
       })
         .then((res) => res.json())
         .then((res) => {
+          if (!res.data?.values) {
+            console.error("Roster fetch failed:", res.error);
+            return;
+          }
           const values = res.data.values;
           const rows = values.map((value: string[]) => {
             return {

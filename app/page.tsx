@@ -18,12 +18,14 @@ export default async function Home() {
   return (
     <div>
       {session.user && (
-        <div className="flex justify-end mt-4 mr-6">
-          <div className="mt-2">Hello, {session.user.name}</div>
+        <div className="flex items-center justify-end gap-3 mt-4 mr-6 p-3 rounded-xl bg-white/70 backdrop-blur shadow-sm border">
+          <div className="text-sm font-medium text-gray-700">Hello, {session.user.name}</div>
           <Image
             src={session.user.image!}
             alt="profile picture"
-            className="object-cover w-10 h-10 ml-5 rounded-full"
+            width={40}
+            height={40}
+            className="object-cover w-10 h-10 rounded-full ring-2 ring-gray-200"
           />
           <form
             action={async () => {
