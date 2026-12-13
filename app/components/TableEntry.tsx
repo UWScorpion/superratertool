@@ -71,14 +71,16 @@ const TableEntry = ({
     });
   };
 
+  const inputId = `${column.columnNum}-${column.rowNum ?? rowNumber}`;
+
   return (
     <div>
       {column.type == QuestionType.INPUT && (
         <div>
           <Input
-            id="name"
-            className={`${column.width ? "w-[" + column.width + "]" : ""}]`}
-            value={value}
+            id={inputId}
+            style={column.width ? { width: column.width } : undefined}
+            value={value ?? ""}
             onChange={(e) => handleTextChange(e)}
             disabled={column.disabled}
           />
@@ -87,11 +89,11 @@ const TableEntry = ({
       )}
       {column.type == QuestionType.TEXTAREA && (
         <div>
-          <Label htmlFor="name">{column.label}</Label>
+          <Label htmlFor={inputId}>{column.label}</Label>
           <Textarea
-            id="name"
+            id={inputId}
             placeholder={column.placeHolder}
-            value={value}
+            value={value ?? ""}
             onChange={(e) => handleTextChange(e)}
           />
         </div>

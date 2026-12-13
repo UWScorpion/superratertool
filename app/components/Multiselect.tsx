@@ -21,22 +21,32 @@ interface MultiselectProps {
 const Multiselect = ({ column, rowNumber, onNameChange, clearfilter}: MultiselectProps) => {
   const [value, setValue] = useState<string[]>([]);
   useEffect(() => {
-    setValue((column.value ||"").split(","))
+    setValue(
+      column.value
+        ? column.value
+            .split(",")
+            .map((v) => v.trim())
+            .filter(Boolean)
+        : []
+    );
   }, [column.value]);
   
   const handleTextChange = async (currentValue: string[]) => {
-    setValue(currentValue)
+    setValue(currentValue);
     if (!column.columnNum) {
       return;
     }
-    if (onNameChange){
+    if (onNameChange) {
       onNameChange(currentValue.join(","));
     }
+    if (rowNumber < 2) {
+      return;
+    }
     const req1 = new Request(
-      `/api/roster?range=${column.columnNum}${rowNumber}`
+      `/api/roster?range=Sheet1!${column.columnNum}${rowNumber}`
     );
     const req2 = new Request(
-      `/api/roster?range=AI${rowNumber}`
+      `/api/roster?range=Sheet1!AI${rowNumber}`
     );
     const response1 = await fetch(req1, {
       method: "PUT",

@@ -21,7 +21,14 @@ interface RosterMultiselectProps {
 const RosterMultiselect = ({ column, rowNumber, onInputChange, activeproject}: RosterMultiselectProps) => {
   const [value, setValue] = useState<string[]>([]);
   useEffect(() => {
-    setValue((column.value || "").split(","));
+    setValue(
+      column.value
+        ? column.value
+            .split(",")
+            .map((v) => v.trim())
+            .filter(Boolean)
+        : []
+    );
   }, [column.value]);
 
   const handleTextChange = async (currentValue: string[]) => {

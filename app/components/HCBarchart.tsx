@@ -18,7 +18,7 @@ const chartConfig = {
     color: "#2563eb",
   },
   actualHC: {
-    label: "Actaul HC",
+    label: "Actual HC",
     color: "#60a5fa",
   },
 } satisfies ChartConfig;

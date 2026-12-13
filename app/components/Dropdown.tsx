@@ -72,9 +72,9 @@ const Dropdown = ({
     }
     if (rowNumber < 2) return;
     const req1 = new Request(
-      `/api/roster?range=${column.columnNum}${rowNumber}`
+      `/api/roster?range=Sheet1!${column.columnNum}${rowNumber}`
     );
-    const req2 = new Request(`/api/roster?range=AI${rowNumber}`);
+    const req2 = new Request(`/api/roster?range=Sheet1!AI${rowNumber}`);
     const response1 = await fetch(req1, {
       method: "PUT",
       headers: {
@@ -112,13 +112,17 @@ const Dropdown = ({
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          className={`w-[${column.width ? column.width : "200px"}] justify-between`}
+          style={{ width: column.width || "200px" }}
+          className="justify-between"
         >
           {getValue()}
           <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className={`w-[${column.width ? "230px" : "200px"}] p-0`}>
+      <PopoverContent
+        style={{ width: column.width ? "230px" : "200px" }}
+        className="p-0"
+      >
         <Command>
           <CommandInput placeholder={column.placeHolder} />
           <CommandList>

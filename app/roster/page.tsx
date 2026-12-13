@@ -89,11 +89,11 @@ const Roster = () => {
     const options = PROJECTWORKTYPE.filter((o: Option) =>
       o.label.startsWith(prefix)
     );
-    const project = projectTabs.find((c: Column) => c.columnNum === "H");
-    if (!!project) {
-      project.options = options;
-      setProjectTabs(projectTabs);
-    }
+    setProjectTabs((prev) =>
+      prev.map((c: Column) =>
+        c.columnNum === "H" ? { ...c, options } : c
+      )
+    );
   };
 
   const handleTopFilterBaseProjectChange = (prefix: string)=>{

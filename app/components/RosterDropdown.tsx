@@ -46,33 +46,32 @@ const RosterDropdown = ({
   }, [column.value]);
 
   const handleTextChange = async (currentValue: string) => {
-    setValue(currentValue === value ? "" : currentValue);
+    const nextValue = currentValue === value ? "" : currentValue;
+    setValue(nextValue);
     if (onBaseProjectChange) {
-      onBaseProjectChange(currentValue === value ? "" : currentValue);
+      onBaseProjectChange(nextValue);
     }
     if (onNameChange) {
-      onNameChange(currentValue === value ? "" : currentValue);
+      onNameChange(nextValue);
     }
     setOpen(false);
     if (!column.columnNum) {
       return;
     }
-    if (rowNumber < 1) return;
-    if (activeproject){
+    if (activeproject) {
       onInputChange({
         range: `Sheet2!${column.columnNum}${column.rowNum || 0}`,
-        value: currentValue,
+        value: nextValue,
         col: column.columnNum,
-        column
+        column,
       });
       return;
-
     }
     onInputChange({
-      range: `Sheet1!${column.columnNum}${1 + (column.rowNum||0)}`,
-      value: currentValue,
+      range: `Sheet1!${column.columnNum}${1 + (column.rowNum || 0)}`,
+      value: nextValue,
       col: column.columnNum,
-      column
+      column,
     });
   };
 
@@ -84,7 +83,8 @@ const RosterDropdown = ({
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          className={`w-[${column.width ? column.width : "200px"}] justify-between`}
+          style={{ width: column.width || "200px" }}
+          className="justify-between"
         >
           {value
             ? (column.options || []).find((o) => o.value === value)?.label
@@ -92,7 +92,10 @@ const RosterDropdown = ({
           <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className={`w-[${column.width ? "230px" : "200px"}] p-0`}>
+      <PopoverContent
+        style={{ width: column.width ? "230px" : "200px" }}
+        className="p-0"
+      >
         <Command>
           <CommandInput placeholder={column.placeHolder} />
           <CommandList>

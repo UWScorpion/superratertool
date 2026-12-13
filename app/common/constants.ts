@@ -235,7 +235,7 @@ const CURRENTTASK: Option[] = getCurrentTaskOptions();
 
 export const TOP_FILTER_CONFIG: Column = {
   columnNum: "C",
-  placeHolder: "Select A Super Rator",
+  placeHolder: "Select A Super Rater",
   type: QuestionType.SELECTOR,
   options: [],
 };
@@ -824,7 +824,7 @@ export const ACTIVEPROJECT_CONFIG: ActiveProjectRow = {
     columnNum: "I",
     type: QuestionType.INPUT,
     disabled: true,
-    label: "GlobalLogic Email",
+    label: "Workspace",
   },
   qType: {
     columnNum: "J",
@@ -900,7 +900,7 @@ export const ADD_ACTIVEPROJECT_CONFIG: ActiveProjectRow = {
     columnNum: "I",
     type: QuestionType.INPUT,
     disabled: false,
-    label: "GlobalLogic Email",
+    label: "Workspace",
   },
   qType: {
     columnNum: "J",

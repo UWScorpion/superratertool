@@ -34,10 +34,10 @@ const Datepicker = ({ column, rowNumber }: DatepickerProps) => {
             return;
         }
         const req1 = new Request(
-            `/api/roster?range=${column.columnNum}${rowNumber}`
+            `/api/roster?range=Sheet1!${column.columnNum}${rowNumber}`
         );
         const req2 = new Request(
-            `/api/roster?range=AI${rowNumber}`
+            `/api/roster?range=Sheet1!AI${rowNumber}`
           );
         const response1 = await fetch(req1, {
             method: "PUT",

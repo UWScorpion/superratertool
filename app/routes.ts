@@ -4,7 +4,7 @@ export const AUTH_ROUTES = ["/login"];
 
 export const PROTECTED_ROUTES = [
 	"/",
+	"/roster",
 	"/srroster",
-	"/activeprojects"
-	// your other protected routes
+	"/activeprojects",
 ];

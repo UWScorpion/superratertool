@@ -1,6 +1,6 @@
 "use client";
 
-import { ChangeEvent, useEffect, useState } from "react";
+import { ChangeEvent, useEffect, useRef, useState } from "react";
 import { Column, QuestionType, Badge } from "../common/constants";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
@@ -10,6 +10,7 @@ import Datepicker from "./Datepicker";
 import Multiselect from "./Multiselect";
 import { BsPersonBadge } from "react-icons/bs";
 import { formatDate } from "../common/utils";
+import { updateSheetCell } from "../lib/rosterApi";
 interface QuestionProps {
   column: Column;
   rowNumber: number;
@@ -18,25 +19,38 @@ interface QuestionProps {
 
 const Question = ({ column, rowNumber, onBaseProjectChange }: QuestionProps) => {
   const [value, setValue] = useState(column.value);
-  const [error,setError] =useState('');
+  const [error, setError] = useState("");
+  const debounceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   useEffect(() => {
     setValue(column.value);
   }, [column.value]);
 
-  const validateEmail=(email:string, domain:string)=>{ 
+  useEffect(() => {
+    return () => {
+      if (debounceTimer.current) {
+        clearTimeout(debounceTimer.current);
+      }
+    };
+  }, []);
+
+  const validateEmail = (email: string, domain: string) => {
     email = email.trim().toLowerCase();
     return email.endsWith(domain);
-  }
+  };
 
-  const handleTextChange = async (
+  const handleTextChange = (
     e: ChangeEvent<HTMLInputElement> | ChangeEvent<HTMLTextAreaElement>
   ) => {
-    setError('');
-    setValue(e.target.value);
-    if (!!column.validation){
-      if (column.validation.type === 'email'){
-        if (!validateEmail(e.target.value, column.validation.regex)){
-          setError(`Invalid Email Address, Should End With ${column.validation.regex} `);
+    const nextValue = e.target.value;
+    setError("");
+    setValue(nextValue);
+    if (column.validation) {
+      if (column.validation.type === "email") {
+        if (!validateEmail(nextValue, column.validation.regex)) {
+          setError(
+            `Invalid Email Address, Should End With ${column.validation.regex} `
+          );
           return;
         }
       }
@@ -44,31 +58,24 @@ const Question = ({ column, rowNumber, onBaseProjectChange }: QuestionProps) => 
     if (!column.columnNum) {
       return;
     }
-    const req1 = new Request(
-      `/api/roster?range=${column.columnNum}${rowNumber}`
-    );
-    const req2 = new Request(`/api/roster?range=AI${rowNumber}`);
-    const response1 = await fetch(req1, {
-      method: "PUT",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(e.target.value),
-    });
 
-    const response2 = await fetch(req2, {
-      method: "PUT",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(
-        `Field: ${column.label}, Date:${formatDate(new Date(Date.now()))}`
-      ),
-    });
+    if (debounceTimer.current) {
+      clearTimeout(debounceTimer.current);
+    }
 
-    return response1;
+    debounceTimer.current = setTimeout(async () => {
+      try {
+        await Promise.all([
+          updateSheetCell(`Sheet1!${column.columnNum}${rowNumber}`, nextValue),
+          updateSheetCell(
+            `Sheet1!AI${rowNumber}`,
+            `Field: ${column.label}, Date:${formatDate(new Date())}`
+          ),
+        ]);
+      } catch (err) {
+        console.error("Failed to save field change:", err);
+      }
+    }, 400);
   };
 
   return (
